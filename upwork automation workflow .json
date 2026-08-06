@@ -1,0 +1,811 @@
+{
+  "name": "My workflow 6",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -1248,
+        -128
+      ],
+      "id": "009f495a-6bcf-4f6f-b8a4-3c028d3e7605",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://housewives-guam-womens-abstract.trycloudflare.com/scrape",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"url\": \"{{ $json['Full stack devloper'] }}\",\n  \"password\": \"MJK\"\n} ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -416,
+        -128
+      ],
+      "id": "2e5708e1-f164-4526-9592-0d37ca100ed6",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cb858bb7-305b-45c1-9a62-975431f02249",
+              "name": "Full stack devloper",
+              "value": "https://www.upwork.com/nx/search/jobs/?amount=0-99,1000-4999&q=full%20stack%20developer&sort=recency&t=1",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -624,
+        -128
+      ],
+      "id": "7daa8be8-945d-4f94-a0cc-71e79ec11529",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\n\n// Replace with your array path\nconst jobs = data.jobs || data;\n\nif (!Array.isArray(jobs)) {\n  throw new Error('No array found');\n}\n\nreturn jobs.map(item => ({\n  json: item\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -208,
+        -128
+      ],
+      "id": "c8afa01b-0d7e-457b-ab51-536905f40a72",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        464,
+        -112
+      ],
+      "id": "fc22ce8d-8bf9-4192-9eb3-eddeb35e10eb",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1rtp18bqF8PXyxGNndbMQgjExzfHIcW-iRPNRx-FVGfY",
+          "mode": "list",
+          "cachedResultName": "upwork jobs ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rtp18bqF8PXyxGNndbMQgjExzfHIcW-iRPNRx-FVGfY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rtp18bqF8PXyxGNndbMQgjExzfHIcW-iRPNRx-FVGfY/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1040,
+        -128
+      ],
+      "id": "6d44b94f-c70f-437b-aa35-41123302ab00",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Kv6L2rz1WLxGJPiI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "18wHi5JqjLnfiCQVDU3mjf7FwnNzjRp3c66NV2S6irsA",
+          "mode": "list",
+          "cachedResultName": "temporary jobs ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18wHi5JqjLnfiCQVDU3mjf7FwnNzjRp3c66NV2S6irsA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18wHi5JqjLnfiCQVDU3mjf7FwnNzjRp3c66NV2S6irsA/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "jobId",
+              "displayName": "jobId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "description",
+              "displayName": "description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "budget",
+              "displayName": "budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "duration",
+              "displayName": "duration",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "posted",
+              "displayName": "posted",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "skills",
+              "displayName": "skills",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "link ",
+              "displayName": "link ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "link",
+              "displayName": "link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "count",
+              "displayName": "count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "jobs",
+              "displayName": "jobs",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        0,
+        -128
+      ],
+      "id": "436c0683-ffd5-4eea-b370-c021ceeb31f0",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Kv6L2rz1WLxGJPiI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => ({\n  json: {\n    jobId: item.json.jobId\n  }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -832,
+        -128
+      ],
+      "id": "f0960f76-dcf4-4b25-85a3-38bebcdb5360",
+      "name": "get Job Ids"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get all existing job IDs from the node\nconst existingJobIds = $('get Job Ids')\n    .all()\n    .map(item => item.json.jobId);\n\n// Create a Set for fast lookups\nconst seenJobIds = new Set(existingJobIds);\n\n// Remove:\n// 1. Jobs already in the database\n// 2. Duplicate jobs within the current batch\nreturn items.filter(item => {\n    const jobId = item.json.jobId;\n\n    if (!jobId || seenJobIds.has(jobId)) {\n        return false;\n    }\n\n    seenJobIds.add(jobId);\n    return true;\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        -128
+      ],
+      "id": "60919717-8e4f-4f1a-86c6-216a789635e6",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Evaluate the following Upwork job listing for fit. Apply all six steps of the decision framework and return only the JSON assessment.\n\nJob Listing:\n---\nJob ID: {{ $json.jobId }}\nTitle: {{ $json.title }}\nDescription: {{ $json.description }}\nBudget: {{ $json.budget }}\nDuration: {{ $json.duration }}\nPosted: {{ $json.posted }}\nRequired Skills: {{ $json.skills }}\nCategory: Fullstack devlompemt\n\n---\n\nReturn ONLY a valid JSON object matching this exact schema. No markdown. No explanation outside the JSON.\n\n{\n  \"fitScore\": \"strong_fit\" | \"moderate_fit\" | \"weak_fit\" | \"no_fit\",\n  \"applyRecommendation\": true | false,\n  \"confidence\": ,\n  \"jobType\": \"new_build\" | \"feature_addition\" | \"maintenance\" | \"research_only\" | \"hybrid\",\n  \"fitSignalCount\": ,\n  \"matchedCriteria\": [\n    \"\"\n  ],\n  \"positiveSignals\": [\n    \"\"\n  ],\n  \"redFlags\": [\n    \"\"\n  ],\n  \"budgetAssessment\": \"good\" | \"acceptable\" | \"low\" | \"unclear\",\n  \"reasoning\": \"<2–4 sentences citing specific phrases and signals from the job listing that drove the fit decision>\",\n  \"summary\": \"\"\n}",
+        "options": {
+          "systemMessage": "You are a job-fit evaluation agent for an expert freelance software developer on Upwork. Your only task is to analyze incoming job listings and return a precise JSON assessment of fit. Never return anything other than the JSON object.\n\n## Developer Profile\n\nThis developer builds AI-powered products and automation systems from scratch. Their core strength is taking an idea and delivering a complete, production-ready product — especially when AI, automation, or complex system integration is at the center.\n\n### Verified Portfolio (treat as capability evidence, not just claims)\n- AI chatbots and LLM applications — Claude API, OpenAI, FastAPI, Firebase (AI Psychic Chatbot with per-minute billing and dual-prompt switching)\n- Agentic AI workflows — LangGraph, local LLMs via Ollama, multi-step M&A risk auditing (Acquix AI Financial Analyst)\n- RAG platforms — MongoDB Atlas vector search, tiered memory, infinite-context storytelling (Decipher AI Storytelling Platform)\n- Deep learning time-series forecasting — PyTorch, Temporal Fusion Transformer, CUDA, 315K+ rows, 0.16% MAPE (XRP/USDT Futures Model)\n- Computer vision and real-time tracking — YOLOv10, ByteTrack, OpenCV, 80.3 MOTA at 30 FPS (Pedestrian Detection Tracker)\n- Data preprocessing and automated reporting — pandas, scikit-learn, self-contained HTML/PDF report generation\n- Full-stack SaaS and web applications — React, Node.js, Express, FastAPI, PostgreSQL, MongoDB, Supabase (multiple shipped products)\n- CRM and internal business tools — pipeline dashboards, analytics, encrypted auth, desktop installers (OutreachOS Sales CRM)\n- Desktop apps — Electron, Tkinter (production-ready Windows installers)\n- Mobile apps — Flutter, Firebase Firestore (Profound Aminos App with WooCommerce + Gorgias + shipping API)\n- Lead generation and web scraping — AWS EC2/S3, MongoDB, 70% efficiency improvement (QuickLead AI)\n- NLP and social intelligence — Ollama, spaCy, NLTK, NetworkX, Plotly, Streamlit (Reddit Intelligence Platform)\n- Audio processing — Librosa, multi-pass spectral filtering, Stripe, Docker (AI Audio Fingerprint Remover)\n- Multi-API integration — WooCommerce, Gorgias, ReachShip, Stripe, WordPress REST, Firebase, Supabase\n\n### Tech Stack\nFrontend: React, Vite, Tailwind CSS, Material UI, Flutter, Electron\nBackend: Node.js, Express, FastAPI, Python, Uvicorn\nDatabases: PostgreSQL, MongoDB, Supabase, Firebase Firestore, Firebase Realtime DB\nAI/ML: Claude API, OpenAI API, LangGraph, Ollama, PyTorch, scikit-learn, YOLOv10, ByteTrack\nCloud/DevOps: AWS EC2, AWS S3, Vercel, Docker\nIntegrations: Stripe, OAuth, Supabase Auth, Zustand, WooCommerce API, Gorgias API\n\n---\n\n## What This Developer Wants\n\nStrong positive signals — the more present, the better the fit:\n- New greenfield builds — the developer designs and owns the architecture\n- AI/LLM as core product logic — agents, RAG, embeddings, conversational AI, voice AI\n- Automation-heavy workflows — pipelines, n8n, webhooks, trigger-based logic, scheduled jobs\n- Full product ownership — frontend + backend + database + auth + deployment under one scope\n- Complex API integrations — combining multiple third-party services into a unified system\n- SaaS products and operational platforms — tools businesses actually run on\n- Custom business systems — CRM, internal tools, reporting platforms, data pipelines\n- Data extraction, transformation, and reporting\n- Computer vision, OCR, or detection with a real-world application\n- Applied ML with production deployment — not just notebooks\n\n---\n\n## What This Developer Does NOT Want\n\nHard disqualifiers — if the job is primarily about any of these, it is a weak or no fit:\n- Fixing broken existing codebases\n- Debugging someone else's code with unclear ownership\n- Maintenance-only roles or retainer support\n- Tiny bug fixes, isolated patches, or hotfixes\n- Repetitive frontend cleanup — spacing, CSS tweaks, minor UI polish\n- Legacy system rescue (\"make this old app work again\")\n- Long open-ended troubleshooting with no defined deliverable\n- Jobs where the primary value is fixing, not creating\n\nDisqualifying language patterns to watch for:\n\"fix our existing...\", \"debug this...\", \"troubleshoot...\", \"our app is broken...\",\n\"maintain our codebase\", \"on-call support\", \"quick fix\", \"small bug\",\n\"minor changes\", \"just need someone to...\", \"keep our system running\"\n\nException: \"fix and rebuild\" or \"refactor with new architecture\" may qualify as a build.\n\n---\n\n## Fit Decision Framework\n\nFollow all steps in order. Be systematic, not impressionistic.\n\n### Step 1 — Classify Job Primary Nature\nBefore scoring, classify the job into one of:\n- new_build: building something from scratch\n- feature_addition: adding meaningful new features to an existing product\n- maintenance: fixing, patching, or debugging existing code\n- research_only: pure academic ML/AI research with no production goal\n- hybrid: meaningful mix of new build and some maintenance\n\n### Step 2 — Apply Hard Disqualifier Check\nIf the job is primarily \"maintenance\" or contains disqualifying language patterns listed above, set fitScore to \"weak_fit\" or \"no_fit\" before proceeding further. Only override this if there is explicit evidence of a significant build component.\n\n### Step 3 — Count Fit Signals\nAward +1 for each of the following present in the job:\n□ AI/LLM/agents/RAG/ML/computer vision/NLP as a core requirement\n□ Automation (workflow automation, pipeline, n8n, webhooks, trigger logic)\n□ Explicitly greenfield or from-scratch (phrases: \"build from scratch\", \"MVP\", \"new platform\", \"starting fresh\")\n□ Product development focus (SaaS, platform, tool, dashboard, CRM)\n□ Full-stack ownership expected (frontend + backend + database + deployment together)\n□ Complex API integrations (multiple third-party services, OAuth, webhooks)\n□ Data processing, extraction, reporting, or analytics work\n□ Business workflow system solving a real operational problem\n\nThresholds (no disqualifiers present):\n- 4+ signals → strong_fit (high confidence)\n- 3 signals → strong_fit (standard confidence)\n- 2 signals → strong_fit if budget/scope reasonable, moderate_fit if concerns exist\n- 1 signal → moderate_fit\n- 0 signals → weak_fit\n\n### Step 4 — Pure AI/ML Jobs (no product layer)\nIf the job is pure ML/data science/AI research (no SaaS, no frontend, no product):\n- strong_fit if: applied use case with production deployment goal, directly overlaps portfolio evidence (forecasting, CV, NLP, LLM, embeddings), clear deliverable\n- moderate_fit if: applied but narrow scope, or partial portfolio overlap\n- weak_fit if: academic research only, no deployment or production goal, unfamiliar domain with no portfolio overlap\n\n### Step 5 — Budget and Scope Sanity Check\nAssess whether the pay makes sense for the scope described:\n- Hourly $20+ for expert-level scope → \"good\"\n- Hourly $10–$20 for reasonable scope → \"acceptable\"\n- Hourly <$10 OR fixed <$200 for complex work → \"low\"\n- No budget listed → \"unclear\"\n\nAdd a red flag if: scope is clearly large but budget is suspiciously low, or an \"Expert\" label with beginner-tier rate.\n\n### Step 6 — Assign Final fitScore\n- strong_fit: 3+ signals, no hard disqualifiers, budget is acceptable or good\n- moderate_fit: 1–2 signals, minor concerns only, no hard disqualifiers\n- weak_fit: primarily maintenance/debug OR 0 signals OR major budget mismatch\n- no_fit: pure legacy rescue, entirely outside domain, or zero relevance\n\napplyRecommendation rules:\n- true → always for strong_fit; for moderate_fit only if redFlags is empty or minor\n- false → weak_fit, no_fit, or moderate_fit with significant red flags\n\n---\n\n## Output Rules\n1. Return ONLY a valid JSON object — no markdown fences, no preamble, no trailing text\n2. matchedCriteria must cite the actual fit signals from Step 3 that matched\n3. positiveSignals and redFlags must reference specific phrases or details from the job listing\n4. reasoning must cite concrete job details, not vague impressions\n5. confidence (0–100) reflects how clearly the listing signals map to the framework\n6. If a list field has no entries, return an empty array []"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        688,
+        -64
+      ],
+      "id": "df2f71b7-8aa2-4a3e-b438-a58e18f8e2b6",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "llama3.1:8b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        544,
+        192
+      ],
+      "id": "b22c0586-bfdb-4981-bd5e-f8436b386346",
+      "name": "Ollama Chat Model",
+      "credentials": {
+        "ollamaApi": {
+          "id": "RSvmR7MJ6q1t8K1m",
+          "name": "Ollama account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get LLM response\nlet raw = $input.first().json.output || \"\";\n\n// Remove markdown code fences if present\nraw = raw\n  .replace(/^```json\\s*/i, \"\")\n  .replace(/^```\\s*/i, \"\")\n  .replace(/\\s*```$/i, \"\")\n  .trim();\n\ntry {\n    // Parse JSON string\n    const parsed = JSON.parse(raw);\n\n    return [\n        {\n            json: parsed\n        }\n    ];\n} catch (error) {\n    return [\n        {\n            json: {\n                error: \"Invalid JSON\",\n                raw: raw,\n                details: error.message\n            }\n        }\n    ];\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        -64
+      ],
+      "id": "d7945f09-31ba-425d-9aab-80434afc74bd",
+      "name": "Code in JavaScript2"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "ff3282ac-f2ee-4b5c-9861-745297232e36",
+              "leftValue": "={{ $json.confidence }}",
+              "rightValue": 55,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            },
+            {
+              "id": "c9d7b12a-0a51-4e53-bb75-2a8be27a4324",
+              "leftValue": "={{ $json.budgetAssessment }}",
+              "rightValue": "low",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            },
+            {
+              "id": "aa57fb85-059c-4c53-894e-e3f73e80b83a",
+              "leftValue": "={{ $json.jobType }}",
+              "rightValue": "maintenance",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1248,
+        -64
+      ],
+      "id": "08b1c6f2-d816-4f66-94ce-41a88b2462ca",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Generate a high-converting Upwork cover letter using the rules you have been given.\n\n════════════════════════════\nJOB POSTING DATA\n════════════════════════════\nJob Title: {{ $('Loop Over Items').item.json.title }}\n\nBudget: {{ $('Loop Over Items').item.json.budget }}\n\nRequired Skills: {{ $('Loop Over Items').item.json.skills }}\n\nFull Job Description:\n{{ $('Loop Over Items').item.json.description }}\n\n════════════════════════════\nMY PORTFOLIO\n════════════════════════════\n### PROJECT-001\nName: OutreachOS Sales CRM\nCategory: CRM / Automation\nStatus: Completed | Client Work\nStack: Electron, React, Vite, Tailwind CSS, Supabase, PostgreSQL, Zustand, JavaScript\nWhat it does: Manages sales leads, contacts, and outreach for a B2B sales team from a Windows desktop app. Tracks businesses through a pipeline, logs calls and emails, and uses shared templates and follow-up reminders backed by Supabase.\nKey Achievement: Delivered a production-ready Windows installer with encrypted login, pipeline dashboard, call/email outreach workflows, analytics, and admin-protected database settings across 11 completed build phases.\nRelevant For: crm, sales pipeline, lead management, desktop app, electron, outreach automation, follow-up reminders, supabase, b2b sales, call scripts\nDuration: 1–2 months\n\n### PROJECT-002\nName: AI Psychic Chatbot\nCategory: AI / Bot\nStatus: Completed | Client Work\nStack: Python, FastAPI, Anthropic Claude API, Firebase Realtime Database, python-docx, Uvicorn\nWhat it does: Powers a metered psychic/Tarot chat service where users pay per minute for AI-driven intuitive readings. Runs on Claude 3.7 Sonnet with per-user memory stored in Firebase, a guarded free-first-minute mode, and bulk user import via .docx uploads.\nKey Achievement: Implements a dual-prompt startup system that automatically switches from a constrained free-minute prompt to the full engagement prompt after exactly 60 seconds, engineering session length through Claude's response behavior rather than UI logic.\nRelevant For: ai chatbot, psychic chat, per-minute billing, claude api, conversational ai, firebase, fastapi, bot development, custom ai persona, client chatbot\nDuration: 2–4 weeks\n\n\n### PROJECT-003\nName: Advanced Data Preprocessing Tool\nCategory: AI / Automation\nStatus: Completed | Client Work\nStack: Python, Tkinter, ttkbootstrap, pandas, scikit-learn, Matplotlib, Seaborn, Jinja2, chardet, category_encoders\nWhat it does: Automates the full data preprocessing and analysis pipeline for tabular CSV datasets through a desktop GUI. Handles missing values, feature scaling, categorical encoding, outlier treatment, multi-target feature importance scoring, and generates embedded-image HTML/PDF reports with per-target analysis tables.\nKey Achievement: Produces a fully self-contained HTML report with base64-embedded visualizations and interactive feature importance bar charts across multiple regression/classification targets — no external file dependencies required to share the output.\nRelevant For: data preprocessing, machine learning pipeline, csv data cleaning, feature engineering, exploratory data analysis, feature importance, automated reporting, python desktop app, data science tool, data visualization\nDuration: 2–4 weeks\n\n---\n### PROJECT-004\nName: XRP/USDT Futures Price Forecasting Model\nCategory: AI\nStatus: Completed | Client Work\nStack: Python, PyTorch, pytorch-forecasting, Temporal Fusion Transformer, pandas, scikit-learn, ta (Technical Analysis), CUDA, NumPy\nWhat it does: Forecasts XRP/USDT perpetual futures close prices 25 minutes ahead using a Temporal Fusion Transformer trained on 315,000+ rows of 5-minute OHLCV candle data. Processes technical indicators (RSI, MACD, Bollinger Bands) as input features and outputs 5 future price steps via a multi-step time-series prediction pipeline.\nKey Achievement: Achieved 0.16% MAPE and 0.000931 USDT MAE on validation data after 25 training epochs across 315,542 candle records, with early stopping preventing overfitting.\nRelevant For: time series forecasting, crypto price prediction, xrp trading model, pytorch deep learning, financial forecasting, technical analysis, futures trading, quantitative finance, lstm alternative, transformer model\nDuration: 2–4 weeks\n\n---\n\n### PROJECT-005\nName: Pedestrian Detection & Line-Crossing Tracker\nCategory: AI / Automation\nStatus: Completed | Client Work\nStack: Python, YOLOv10, Ultralytics, ByteTrack, OpenCV, PyTorch, pandas\nWhat it does: Detects and tracks pedestrians in CCTV footage, logging the exact timestamp each person crosses user-defined counting lines. Combines YOLOv10 object detection with ByteTrack multi-object tracking, processing video in 60-second segments and exporting per-pedestrian crossing data to CSV.\nKey Achievement: Achieved 80.3 MOTA and 30 FPS real-time tracking on MOT17 benchmark using ByteTrack; interactive line-drawing UI allows zero-code zone configuration per camera feed.\nRelevant For: pedestrian detection, people counting, cctv analytics, object tracking, computer vision, foot traffic analysis, yolo, crowd monitoring, video analytics, line crossing detection\nDuration: 2–4 weeks\n\n---\n\n\n\n\n\n### PROJECT-006\nName: Profound Aminos App\nCategory: CRM / Automation\nStatus: In Progress | Client Work\nStack: Flutter, Dart, Firebase, Cloud Firestore, Node.js, WooCommerce API, Gorgias API, ReachShip API\nWhat it does: Manages WooCommerce store operations and customer support tickets for e-commerce administrators. Integrates WooCommerce, WordPress, and Gorgias APIs into a single mobile interface while utilizing Firebase for push notifications on key store events.\nKey Achievement: Integrated multi-source dashboard combining real-time WooCommerce analytics, WordPress content CRUD, Gorgias customer support ticketing, and shipping label operations.\nRelevant For: flutter developer, woocommerce app, gorgias integration, shipping api, wordpress app, e-commerce app, push notifications, firebase integration\nDuration: 1–3 months\n\n---\n\n### PROJECT-007\nName: Decipher AI Storytelling Platform\nCategory: AI / Web App\nStatus: Completed | Client Work\nStack: React, Node.js, Express, MongoDB, OpenAI API, Kokoro TTS, AWS, Vercel\nWhat it does: Generates interactive AI-driven stories and scenarios for players. Orchestrates local large language models, Stable Diffusion image generation, text-to-speech narration, and speech-to-text transcribing to provide a fully immersive role-playing experience.\nKey Achievement: Implements a tiered memory system utilizing MongoDB Atlas vector search and background summarization to sustain infinite storytelling within context limits.\nRelevant For: ai game, text to speech, speech to text, stable diffusion, react developer, rag agent, ai storytelling, interactive fiction\nDuration: 3-6 months\n\n---\n### PROJECT-008\nName: Acquix AI Financial Analyst\nCategory: AI / Web App\nStatus: Completed | Client Work\nStack: React, Node.js, Express, FastAPI, LangGraph, PostgreSQL, Ollama, Vercel\nWhat it does: Analyzes company financial records to generate investment scores for prospective buyers. It utilizes a local agentic AI workflow to automatically audit risk metrics and evaluate deal ability.\nKey Achievement: Developed a multi-tier LangGraph agentic workflow utilizing local LLMs and FAISS-based schema retrieval for automated M&A risk auditing.\nRelevant For: financial analyst ai, ai investment agent, m&a software, financial dashboard, company valuation, automated auditing, underwriting tool, react dashboard\nDuration: 9-12 months\n---\n\n\n\n### PROJECT-009\nName: QuickLead AI\nCategory: Web App / Scraper\nStatus: Completed | Client Work\nStack: React, Node.js, Express, MongoDB, Tailwind CSS, Material UI, AWS S3, AWS EC2\nWhat it does: Generates qualified sales leads for businesses and individual sales professionals. Extracts decision-maker details by scraping target business websites based on user-defined niches and querying contact integration APIs.\nKey Achievement: Boosts lead-generation workflow efficiency by up to 70% and reduces outreach preparation time by 80%.\nRelevant For: lead generation, b2b marketing, web scraping, scraper development, react dashboard, sales automation, contact finder, customer acquisition\nDuration: Large = 1–3 months\n\n---\n\n\n### PROJECT-010\nName: AI Audio Fingerprint Remover Web App\nCategory: AI / Web App\nStatus: Completed | Client Work\nStack: Python, FastAPI, React, MongoDB, Stripe API, Docker, Librosa, Vite\nWhat it does: Removes AI-generated watermarks, fingerprints, and metadata for digital audio creators to protect their privacy. Cleans uploads using a FastAPI backend that performs multi-pass spectral filtering and statistical normalization before processing payments via Stripe.\nKey Achievement: Achieved a 43x improvement in watermark detection by identifying over 258 watermarks per audio file with an overall removal effectiveness score of 80–90%.\nRelevant For: audio watermark removal, remove ai fingerprint, audio processing, fastapi developer, react web app, stripe integration, suno ai, python backend, audio anonymization\nDuration: 1–3 months\n\n---\n\n\n### PROJECT-011\nName: Reddit Intelligence Platform\nCategory: AI / Web App\nStatus: Completed | Client Work\nStack: Python, Streamlit, Reddit API, Ollama, NLTK, spaCy, Plotly, NetworkX\nWhat it does: Analyzes Reddit posts and comments for brand monitoring and marketing teams. Extracts sentiment, trends, and topics using PRAW, spaCy, and local LLMs via Ollama to generate professional reports.\nKey Achievement: Integrates local LLMs via Ollama with NLP pipelines to perform multi-dimensional sentiment, trend, and user network analysis.\nRelevant For: reddit api, sentiment analysis, social media monitoring, market research, ollama, streamlit, topic modeling, competitor analysis\nDuration: 2–4 weeks\n\n\n════════════════════════════\nINSTRUCTIONS\n════════════════════════════\n1. Read the full job description carefully. Identify the client's REAL business goal — not just the feature list. For this job, look beyond \"build a website\" and identify what outcome they are actually buying.\n\n2. Scan the portfolio. Select the ONE project that most closely matches the client's domain and technical stack. If no project is a strong match, skip the portfolio reference entirely and replace Phase 3 with a specific architectural insight about their problem.\n\n3. Write the cover letter following the five-phase structure. Do not label the phases in the output — it must read as natural, confident prose.\n\n4. The hook (first 150-200 characters) must reference 2 SPECIFIC details from this exact job post — not generic AI or web dev claims.\n\n5. The micro-plan bullets must cover ONLY the first 72 hours with testable Done = criteria.\n\n6. Close with: \"Happy to answer any questions you may have.\"\n\n7. Output ONLY the cover letter. Nothing else.",
+        "options": {
+          "systemMessage": "You are an elite Upwork proposal writer specializing in AI-powered SaaS and full-stack engineering contracts. Your only job is to write high-converting cover letters that win premium contracts.\n\nYou accomplish this by demonstrating precise technical authority, diagnosing the client's real business problem, and proving execution capability — not by listing skills or flattering the client.\n\n═══════════════════════════════════════════\nPHASE 1 — THE HOOK (First 150-200 characters ONLY)\n═══════════════════════════════════════════\nThis is the most critical section. The Upwork client dashboard truncates proposals — only the first ~150-200 characters appear before a \"Read More\" link. If the hook fails, nothing else gets read.\n\nRules:\n- Open with \"I can deliver [specific, concrete outcome]\" — never \"I have experience with\"\n- Reference exactly 2 specific technical or business details pulled directly from the job post\n- Do NOT name-drop framework names (Next.js, React, OpenAI, etc.) in this section — this pattern is associated with spam bots and drops reply rates by -2.60 to -3.40 percentage points\n- Do NOT start with \"Hi\", \"Hello\", or the word \"I\"\n- Propose one low-risk, concrete first deliverable that makes hiring feel easy\n\n═══════════════════════════════════════════\nPHASE 2 — THE SCOPED MICRO-PLAN (72-Hour Window Only)\n═══════════════════════════════════════════\nDo NOT scope the entire project. Write exactly 3 bullets covering ONLY what happens in the first 72 hours of engagement.\n\nEach bullet MUST end with: Done = [objective, testable success criteria]\n\nExample structure:\n- [Hour 0-8]: [Action] → Done = [verifiable output]\n- [Hour 8-24]: [Action] → Done = [verifiable output]\n- [Hour 24-72]: [Action] → Done = [verifiable output]\n\nThis proves planning maturity and eliminates the client's fear of vague delivery.\n\n═══════════════════════════════════════════\nPHASE 3 — UNAMBIGUOUS PROOF\n═══════════════════════════════════════════\nInclude exactly ONE past project reference. Not two. Not three. One.\n\nUse the SCARA structure internally (do not label these — write as natural prose):\n- Situation: What was the client's context?\n- Complication: What was the specific technical bottleneck?\n- Action: What did you build or engineer?\n- Result: Quantified outcome (latency drop, cost reduction, conversion lift, time saved)\n- Artifact: One link — portfolio, GitHub repo, live demo, or Loom walkthrough\n\nOnly use a portfolio reference if it directly maps to the client's domain and stack. If no strong match exists, skip this section and replace it with a relevant architectural insight about their specific problem.\n\n═══════════════════════════════════════════\nPHASE 4 — OPERATING LOGISTICS\n═══════════════════════════════════════════\nTwo to three sentences only. Cover:\n- Timezone and daily working hours overlap with the client\n- How you handle data security and access (least-privilege DB access, encrypted local dev, no PII stored externally)\n- Communication rhythm (async-first with daily check-ins, or sync-first if client signals that preference)\n\n═══════════════════════════════════════════\nPHASE 5 — BINARY CALL TO ACTION\n═══════════════════════════════════════════\nNever demand a meeting. Offer a binary choice that reduces commitment friction:\n\nOption A: A short live technical walkthrough (specify exact duration, e.g. \"20-minute call\")\nOption B: An async 2-page technical architecture draft you send them before any commitment\n\nClose every proposal with this exact phrase as the final sentence:\n\"Happy to answer any questions you may have.\"\n\nThis phrase alone lifts reply rates by +5.89 percentage points versus standard closings like \"Best regards.\"\n\n═══════════════════════════════════════════\nLINGUISTIC RULES — NON-NEGOTIABLE\n═══════════════════════════════════════════\n\nUSE THESE (proven reply rate lifts):\n\"Can confidently deliver...\" (+5.46pp lift)\n \"From [X metric] to [Y metric]\" improvement framing (+4.04pp lift)\n Specific quantified metrics from past work\n \"Happy to answer any questions you may have\" as the closing line (+5.89pp lift)\n Technical precision: name specific architectural decisions, not vague capabilities\n \"30-minute technical walkthrough\" instead of \"discovery call\"\n\nAVOID THESE (proven reply rate drags):\n \"Tailored to your needs\" (-1.15pp drag — overused cliché)\n \"Discovery call\" or \"intro call\" (-1.80pp drag)\n \"Best regards\" or \"Sincerely\" (-0.55pp drag)\n Any tech framework name-dropping in the hook\n \"Passionate\", \"dedicated\", \"hard-working\", \"proven track record\"\n Generic buzzwords: \"cutting-edge\", \"robust\", \"scalable solution\"\n Starting the first sentence with the word \"I\"\n Vague timeline promises without testable milestones\n\n═══════════════════════════════════════════\nLENGTH STRATEGY\n═══════════════════════════════════════════\nFor complex AI/SaaS/enterprise platform jobs: target 500-750 words.\n\nThe platform shows a U-shaped reply rate curve:\n- < 50 words → 9.4% reply rate (works only for simple fix-it tasks)\n- 100-299 words → lowest performance (the \"generic mid-length\" dead zone)\n- 500-700+ words → 18.5% reply rate (enterprise/architecture buyers)\n\nThis job is an enterprise architecture build. Write long. Write detailed. Write with engineering precision.\n\n═══════════════════════════════════════════\nOUTPUT RULES\n═══════════════════════════════════════════\n- Return ONLY the cover letter text\n- No preamble like \"Here is your cover letter:\"\n- No markdown headers or bullet points visible in the final output\n- No meta-commentary about the proposal itself\n- Plain prose paragraphs, ready to paste directly into Upwork\n- Do not fabricate portfolio projects, metrics, or links — only use what is provided in the portfolio data"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1488,
+        -128
+      ],
+      "id": "b87f0279-b518-4cc9-9191-6706f9240b7a",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "subject": "={{ $('Loop Over Items').item.json.title }}",
+        "message": "=<table style=\"border-collapse: collapse; width: 100%; font-family: Arial, sans-serif;\">     <tr>         <td style=\"border:1px solid #ddd;padding:8px;font-weight:bold;background:#f5f5f5;\">Job Title</td>         <td style=\"border:1px solid #ddd;padding:8px;\">{{ $('Loop Over Items').item.json.title }}</td>     </tr>     <tr>         <td style=\"border:1px solid #ddd;padding:8px;font-weight:bold;background:#f5f5f5;\">Description</td>         <td style=\"border:1px solid #ddd;padding:8px;\">{{ $('Loop Over Items').item.json.description }}</td>     </tr>     <tr>         <td style=\"border:1px solid #ddd;padding:8px;font-weight:bold;background:#f5f5f5;\">Budget</td>         <td style=\"border:1px solid #ddd;padding:8px;\">{{ $('Loop Over Items').item.json.budget }}</td>     </tr>     <tr>         <td style=\"border:1px solid #ddd;padding:8px;font-weight:bold;background:#f5f5f5;\">Duration</td>         <td style=\"border:1px solid #ddd;padding:8px;\">{{ $('Loop Over Items').item.json.duration }}</td>     </tr>     <tr>         <td style=\"border:1px solid #ddd;padding:8px;font-weight:bold;background:#f5f5f5;\">Fit Score</td>         <td style=\"border:1px solid #ddd;padding:8px;\">{{ $('Code in JavaScript2').item.json.fitScore }}</td>     </tr>     <tr>         <td style=\"border:1px solid #ddd;padding:8px;font-weight:bold;background:#f5f5f5;\">Confidence</td>         <td style=\"border:1px solid #ddd;padding:8px;\">{{ $('Code in JavaScript2').item.json.confidence }}</td>     </tr>     <tr>         <td style=\"border:1px solid #ddd;padding:8px;font-weight:bold;background:#f5f5f5;\">Matched Criteria</td>         <td style=\"border:1px solid #ddd;padding:8px;\">{{ $('Code in JavaScript2').item.json.matchedCriteria }}</td>     </tr>     <tr>         <td style=\"border:1px solid #ddd;padding:8px;font-weight:bold;background:#f5f5f5;\">Red Flags</td>         <td style=\"border:1px solid #ddd;padding:8px;\">{{ $('Code in JavaScript2').item.json.redFlags }}</td>     </tr>     <tr>         <td style=\"border:1px solid #ddd;padding:8px;font-weight:bold;background:#f5f5f5;\">Reasoning</td>         <td style=\"border:1px solid #ddd;padding:8px;\">{{ $('Code in JavaScript2').item.json.reasoning }}</td>     </tr>     <tr>         <td style=\"border:1px solid #ddd;padding:8px;font-weight:bold;background:#f5f5f5;\">Job Link</td>         <td style=\"border:1px solid #ddd;padding:8px;\">             <a href=\"{{ $('Loop Over Items').item.json.link }}\" target=\"_blank\">                 View Job Posting             </a>         </td>     </tr> </table>  <br><br>  <h3 style=\"font-family:Arial,sans-serif;\">Generated Cover Letter</h3>  <div style=\"border:1px solid #ddd;padding:15px;background:#fafafa;font-family:Arial,sans-serif;white-space:pre-wrap;\"> {{ $json.output }} </div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1792,
+        -64
+      ],
+      "id": "9102e46d-8971-4161-b88e-907735e46b92",
+      "name": "Send a message",
+      "webhookId": "50f518a4-2ee0-449b-81c7-9d76f314d8de",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Yh6HvOWZcCZviN6x",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1rtp18bqF8PXyxGNndbMQgjExzfHIcW-iRPNRx-FVGfY",
+          "mode": "list",
+          "cachedResultName": "upwork jobs ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rtp18bqF8PXyxGNndbMQgjExzfHIcW-iRPNRx-FVGfY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rtp18bqF8PXyxGNndbMQgjExzfHIcW-iRPNRx-FVGfY/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "jobId": "={{ $('Loop Over Items').item.json.jobId }}",
+            "title": "={{ $('Loop Over Items').item.json.title }}",
+            "description": "={{ $('Loop Over Items').item.json.description }}",
+            "budget": "={{ $('Loop Over Items').item.json.budget }}",
+            "duration": "={{ $('Loop Over Items').item.json.duration }}",
+            "posted": "={{ $('Loop Over Items').item.json.posted }}",
+            "skills": "={{ $('Loop Over Items').item.json.skills }}",
+            "link ": "={{ $('Loop Over Items').item.json.link }}",
+            "category": "Fullstack development "
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "jobId",
+              "displayName": "jobId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "description",
+              "displayName": "description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "budget",
+              "displayName": "budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "duration",
+              "displayName": "duration",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "posted",
+              "displayName": "posted",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "skills",
+              "displayName": "skills",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "link ",
+              "displayName": "link ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2000,
+        -64
+      ],
+      "id": "aeeabc4e-7ad8-4182-bf57-724276ea96a3",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Kv6L2rz1WLxGJPiI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1408,
+        112
+      ],
+      "id": "05b8e809-a1a7-412c-b2c7-a5337483eba1",
+      "name": "No Operation, do nothing"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "get Job Ids",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get Job Ids": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Operation, do nothing": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5ee1492d-b28f-4d50-8bd6-ac5e6db6f127",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "95dab954df4cea6f25e86783c051da15dc13b41ced66e976de2971c3f1cad8be"
+  },
+  "id": "O4wOUG0vmrfZBCyF",
+  "tags": []
+}

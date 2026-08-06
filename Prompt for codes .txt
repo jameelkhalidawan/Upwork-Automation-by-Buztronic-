@@ -1,0 +1,326 @@
+Prompt
+
+You are a senior Node.js automation engineer.
+
+Build a production-quality Node.js project that exposes an HTTP API for scraping Upwork search results using puppeteer-real-browser.
+
+The code should be clean, modular, heavily commented, and easy to maintain.
+
+Project Structure
+upwork-scraper-api/
+│
+├── server.js
+├── scraper.js
+├── package.json
+├── package-lock.json
+├── README.md
+└── .gitignore
+Requirements
+1. scraper.js
+
+Create a reusable scraping module.
+
+Export a function:
+
+scrapeJobs(searchUrl, options)
+
+This function should:
+
+Connect using puppeteer-real-browser
+Launch Chromium with anti-detection
+Support:
+headless
+turnstile
+cookies
+debug
+
+options.
+
+The scraper should automatically:
+
+Open an Upwork search URL
+Wait for Cloudflare challenge to complete
+Detect Cloudflare pages
+Retry during navigation/context destroyed errors
+Auto-scroll the page
+Wait until job cards become available
+Extract jobs currently visible in the DOM
+
+For every job collect:
+
+Job ID
+Title
+Description
+Budget
+Duration
+Posted time
+Skills
+Canonical job URL
+
+The scraper must:
+
+Remove duplicate jobs
+Normalize URLs
+Retry transient Puppeteer failures
+Handle SPA navigation
+Handle Cloudflare redirects
+Return an array of plain JavaScript objects
+
+Also export helper functions such as:
+
+delay()
+waitForCloudflareClear()
+isCloudflareChallenge()
+collectPageDebug()
+
+The scraper should include:
+
+robust selector fallbacks
+selector priority
+URL normalization
+error handling
+retries
+extensive comments explaining why each part exists.
+2. server.js
+
+Create an HTTP API using only the built-in Node.js HTTP module.
+
+Do NOT use Express.
+
+The API should expose:
+
+GET
+/scrape
+
+Accept:
+
+url
+password
+
+query parameters.
+
+POST
+/scrape
+
+Accept JSON:
+
+{
+  "url": "...",
+  "password": "..."
+}
+
+The server should:
+
+validate requests
+reject invalid JSON
+reject invalid methods
+return proper HTTP status codes
+protect scraping with a password
+allow CORS
+expose
+/
+
+and
+
+/health
+
+endpoints.
+
+The scraper should always run
+
+headless: false
+turnstile: true
+
+Only return the first 5 jobs.
+
+Return JSON:
+
+{
+  "count": 5,
+  "jobs": [...]
+}
+
+Use async/await everywhere.
+
+Include extensive comments.
+
+Error Handling
+
+Implement production-quality error handling.
+
+Handle:
+
+Invalid JSON
+Unauthorized password
+Missing URL
+Unsupported methods
+Cloudflare timeout
+Navigation timeout
+Puppeteer context destroyed
+Browser closed unexpectedly
+Large request bodies
+Unexpected scraper failures
+
+Always return structured JSON errors.
+
+Code Quality
+
+Requirements:
+
+Modular architecture
+Clean functions
+Small reusable helpers
+Well named variables
+JSDoc comments
+Consistent formatting
+Modern JavaScript
+Node.js 20+
+Async/Await only
+No callback hell
+package.json
+
+Generate a proper package.json including scripts.
+
+Scripts:
+
+"start": "node server.js",
+"dev": "node server.js"
+
+Dependencies should include:
+
+puppeteer-real-browser
+rebrowser-puppeteer-core
+
+If additional dependencies are genuinely required, install only the minimum necessary.
+
+README.md
+
+Generate a detailed README including:
+
+Project overview
+
+Explain what the scraper does.
+
+Features
+Cloudflare bypass
+Upwork scraping
+Anti-detection
+Retry logic
+Auto scrolling
+Password protected API
+JSON responses
+HTTP GET
+HTTP POST
+Installation
+git clone <repo>
+
+cd upwork-scraper-api
+
+npm install
+
+If Puppeteer downloads fail:
+
+npm install puppeteer-real-browser rebrowser-puppeteer-core
+
+Mention supported Node.js version:
+
+Node.js 20+
+Running
+npm start
+API
+
+GET example:
+
+http://localhost:3000/scrape?password=MJK&url=https://www.upwork.com/nx/search/jobs/?q=node
+
+POST example:
+
+{
+  "url":"https://www.upwork.com/nx/search/jobs/?q=node",
+  "password":"MJK"
+}
+
+Example response:
+
+{
+  "count":5,
+  "jobs":[
+    {
+      "jobId":"...",
+      "title":"...",
+      "description":"...",
+      "budget":"...",
+      "duration":"...",
+      "posted":"...",
+      "skills":[],
+      "link":"..."
+    }
+  ]
+}
+Installation Instructions
+
+Provide complete installation instructions for:
+
+Windows
+
+Install:
+
+Node.js 20+
+Google Chrome (latest)
+Git (optional)
+
+Commands:
+
+npm install
+npm start
+Linux
+sudo apt update
+
+sudo apt install -y \
+libnss3 \
+libatk1.0-0 \
+libatk-bridge2.0-0 \
+libx11-xcb1 \
+libxcomposite1 \
+libxdamage1 \
+libxrandr2 \
+libgbm1 \
+libasound2 \
+libgtk-3-0 \
+libxshmfence1 \
+libdrm2 \
+libxkbcommon0
+
+npm install
+
+npm start
+macOS
+brew install node
+
+npm install
+
+npm start
+Best Practices
+
+Implement:
+
+retry logic
+browser cleanup
+graceful shutdown
+browser.close() in finally
+request validation
+reusable helper functions
+clear logging
+defensive coding
+comments explaining important logic
+Final Output
+
+Generate the complete project with:
+
+server.js
+scraper.js
+package.json
+.gitignore
+README.md
+
+All files should be complete, production-ready, and runnable immediately after npm install without requiring the user to write any additional code.
